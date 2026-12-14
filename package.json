@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
-    "lint": "eslint app components actions constants lib",
-    "postinstall": "prisma generate"
-  },
+  "dev": "next dev",
+  "postinstall": "prisma generate",
+  "build": "prisma generate && next build",
+  "start": "next start"
+},
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "@prisma/adapter-pg": "^7.10.1",
