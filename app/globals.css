@@ -303,7 +303,17 @@
     footer p { max-width: 320px; margin-top: 14px; font-size: 12px; line-height: 1.7; }
     .foot-links { display: flex; gap: 28px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; flex-wrap: wrap; align-items: flex-start; }
     .foot-links a:hover { color: #fff; }
+    .foot-social-link { display: inline-flex; align-items: center; gap: 8px; }
+    .foot-social-link svg { width: 15px; height: 15px; }
     .foot-copy { max-width: 1240px; margin: 22px auto 0; font-size: 11px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .owner-floating-bar { position: fixed; z-index: 80; inset-inline-start: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 8px; background: var(--emerald-dark); border: 1px solid rgba(255,255,255,.16); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.24); }
+    .owner-floating-status, .owner-floating-action { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 12px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .owner-floating-status { color: #b7ddd0; }
+    .owner-floating-status svg, .owner-floating-action svg { width: 16px; height: 16px; flex: none; }
+    .owner-floating-action { background: rgba(255,255,255,.1); transition: background .2s; }
+    .owner-floating-action:hover { background: rgba(255,255,255,.2); }
+    .owner-floating-primary { background: var(--emerald); }
+    .owner-floating-primary:hover { background: var(--emerald-hover); }
 
     /* ==========================================================================
        13. SHOP & PRODUCT VIEWS
@@ -472,6 +482,9 @@
     }
     @media (max-width: 560px) {
       .section { padding: 64px 20px; } .nav-inner { padding: 0 16px; gap: 10px; } .nav-actions { gap: 12px; }
+      .owner-floating-bar { inset-inline: 12px; justify-content: space-between; gap: 4px; max-width: none; padding: 6px; }
+      .owner-floating-status { display: none; }
+      .owner-floating-action { min-height: 36px; gap: 6px; padding-inline: 10px; font-size: 10px; }
       .srv-wrap { gap: 32px; }
       .srv-list { margin-top: 26px; }
       .srv-item { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 18px 0; }

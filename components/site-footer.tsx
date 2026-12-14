@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Instagram } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -13,6 +14,9 @@ export function SiteFooter() {
         </div>
         <nav className="foot-links" aria-label="Navigation de pied de page">
           <Link href="/shop">Boutique</Link><Link href="/services">Services</Link><Link href="/lookbook">Lookbook</Link><Link href="/contact">Contact</Link>
+          <a className="" href="https://www.instagram.com/greeneye_optical/" target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
         </nav>
       </div>
       <div className="foot-copy"><span>© 2026 GREEN EYE</span><span>Tous droits réservés</span></div>

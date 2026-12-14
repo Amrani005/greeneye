@@ -7,6 +7,7 @@ import {
   createOwnerSessionToken,
   OWNER_SESSION_COOKIE,
   OWNER_SESSION_MAX_AGE,
+  verifyOwnerSessionToken,
 } from "@/lib/owner-session-token";
 
 export type LoginState = { error?: string } | null;
@@ -71,6 +72,6 @@ export async function logoutOwner() {
  
 export async function checkIsOwner() {
   const cookieStore = await cookies();
-  const session = cookieStore.get(OWNER_SESSION_COOKIE)?.value;
-  return Boolean(session);
+  const sessionToken = cookieStore.get(OWNER_SESSION_COOKIE)?.value;
+  return verifyOwnerSessionToken(sessionToken);
 }
