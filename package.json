@@ -1,0 +1,39 @@
+{
+  "name": "green-eye-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint app components actions constants lib"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "cloudinary": "^2.7.0",
+    "dotenv": "^18.0.10",
+    "lucide-react": "^0.468.0",
+    "next": "^16.5.1",
+    "pg": "^8.23.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^16.5.1",
+    "postcss": "^8.5.6",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  }
+}

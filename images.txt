@@ -1,0 +1,69 @@
+GREEN EYE — image links (Pexels, free to use)
+Right-click > Save, or run:  bash download-images.sh
+Large version = 1920px wide (compressed). Original = full resolution file.
+
+== PRODUCTS ==
+Aviator Noir [33927043]
+  large   : https://images.pexels.com/photos/33927043/pexels-photo-33927043.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/33927043/pexels-photo-33927043.jpeg
+  page    : https://www.pexels.com/photo/33927043/
+Gold Rim Classic [38185097]
+  large   : https://images.pexels.com/photos/38185097/pexels-photo-38185097.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/38185097/pexels-photo-38185097.jpeg
+  page    : https://www.pexels.com/photo/38185097/
+Amber Metal [32677205]
+  large   : https://images.pexels.com/photos/32677205/pexels-photo-32677205.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/32677205/pexels-photo-32677205.jpeg
+  page    : https://www.pexels.com/photo/32677205/
+Silver Edge [30271002]
+  large   : https://images.pexels.com/photos/30271002/pexels-photo-30271002.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/30271002/pexels-photo-30271002.jpeg
+  page    : https://www.pexels.com/photo/30271002/
+Rouge Atelier [36310717]
+  large   : https://images.pexels.com/photos/36310717/pexels-photo-36310717.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/36310717/pexels-photo-36310717.jpeg
+  page    : https://www.pexels.com/photo/36310717/
+Or & Soie [29811437]
+  large   : https://images.pexels.com/photos/29811437/pexels-photo-29811437.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/29811437/pexels-photo-29811437.jpeg
+  page    : https://www.pexels.com/photo/29811437/
+Cat Eye Doré [29811438]
+  large   : https://images.pexels.com/photos/29811438/pexels-photo-29811438.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/29811438/pexels-photo-29811438.jpeg
+  page    : https://www.pexels.com/photo/29811438/
+Nuit Miroir [11516772]
+  large   : https://images.pexels.com/photos/11516772/pexels-photo-11516772.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/11516772/pexels-photo-11516772.jpeg
+  page    : https://www.pexels.com/photo/11516772/
+
+== HERO SLIDES ==
+Slide 1 (also Silver Edge) [30271002]
+  large   : https://images.pexels.com/photos/30271002/pexels-photo-30271002.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/30271002/pexels-photo-30271002.jpeg
+  page    : https://www.pexels.com/photo/30271002/
+Slide 2 (also Gold Rim Classic) [38185097]
+  large   : https://images.pexels.com/photos/38185097/pexels-photo-38185097.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/38185097/pexels-photo-38185097.jpeg
+  page    : https://www.pexels.com/photo/38185097/
+Slide 3 [5621863]
+  large   : https://images.pexels.com/photos/5621863/pexels-photo-5621863.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/5621863/pexels-photo-5621863.jpeg
+  page    : https://www.pexels.com/photo/5621863/
+
+== LOOKBOOK ==
+Look 1 [36619825]
+  large   : https://images.pexels.com/photos/36619825/pexels-photo-36619825.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/36619825/pexels-photo-36619825.jpeg
+  page    : https://www.pexels.com/photo/36619825/
+Look 2 [26100578]
+  large   : https://images.pexels.com/photos/26100578/pexels-photo-26100578.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/26100578/pexels-photo-26100578.jpeg
+  page    : https://www.pexels.com/photo/26100578/
+Look 3 [8448592]
+  large   : https://images.pexels.com/photos/8448592/pexels-photo-8448592.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/8448592/pexels-photo-8448592.jpeg
+  page    : https://www.pexels.com/photo/8448592/
+Look 4 [31820716]
+  large   : https://images.pexels.com/photos/31820716/pexels-photo-31820716.jpeg?auto=compress&cs=tinysrgb&w=1920
+  original: https://images.pexels.com/photos/31820716/pexels-photo-31820716.jpeg
+  page    : https://www.pexels.com/photo/31820716/

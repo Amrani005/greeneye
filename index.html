@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GREEN EYE — Opticien Lunetier | Bordj Bou Arreridj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & GLOBAL RESET (STRICT 0PX CORNERS)
+       ========================================================================== */
+    :root {
+      --emerald: #0D3B31;
+      --emerald-hover: #145446;
+      --emerald-dark: #061A16;
+      --gold: #C9A24B;
+      --bg-page: #F6F6F6;
+      --bg-white: #FFFFFF;
+      --bg-gray: #EFEFEF;
+      --ink: #111111;
+      --muted: #6E6E6E;
+      --border: #E2E2E2;
+      --border-nav: #EBEBEB;
+      --nav-h: 58px;
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --font-latin: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0px; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background-color: var(--bg-page); color: var(--ink); font-family: var(--font-latin); font-size: 13px; line-height: 1.5; overflow-x: hidden; }
+    button, input, select, textarea { font-family: inherit; color: inherit; font-size: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .dot-round { border-radius: 50% !important; }
+    section[id] { scroll-margin-top: var(--nav-h); }
+
+    /* ==========================================================================
+       2. TOP NAVIGATION BAR (STICKY 58PX)
+       ========================================================================== */
+    .navbar { position: sticky; top: 0; z-index: 100; height: var(--nav-h); margin-bottom: calc(-1 * var(--nav-h)); background: var(--bg-white); border-bottom: 1px solid var(--border-nav); width: 100%; transition: background .3s, color .3s, border-color .3s; }
+    .navbar.on-hero { background: transparent; border-bottom-color: transparent; color: #fff; }
+    .navbar.on-hero .brand-wordmark, .navbar.on-hero .nav-link, .navbar.on-hero .lang-btn, .navbar.on-hero .bag-btn, .navbar.on-hero .icon-btn { color: #fff; }
+    .navbar.on-hero .bag-count { background: #fff; color: var(--emerald); }
+    .scroll-progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--emerald); transform: scaleX(0); transform-origin: left; }
+    .nav-inner { max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand-wordmark { display: inline-flex; align-items: center; flex: none; }
+    .brand-logo { width: 46px; height: 46px; object-fit: contain; flex: none; }
+    .foot-inner .brand-logo { width: 64px; height: 64px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-link { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); padding: 4px 0; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--emerald); border-bottom-color: var(--emerald); }
+    .nav-actions { display: flex; align-items: center; gap: 20px; font-size: 11px; }
+    .bag-btn { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); white-space: nowrap; display: inline-flex; gap: 6px; align-items: center; }
+    .bag-btn:hover { color: var(--emerald); }
+    .bag-count { min-width: 18px; height: 18px; padding: 0 5px; background: var(--emerald); color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .bag-btn.bump { animation: bump .6s var(--ease); }
+    @keyframes bump { 0%{transform:scale(1)} 30%{transform:scale(1.25)} 60%{transform:scale(.95)} 100%{transform:scale(1)} }
+    .icon-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: color 0.2s; }
+    .icon-btn:hover { color: var(--emerald); }
+    .icon-btn svg { width: 17px; height: 17px; }
+    .mobile-menu-btn { display: none; }
+
+    /* ==========================================================================
+       3. VIEW SWITCHING
+       ========================================================================== */
+    .view { display: none; }
+    .view.active { display: block; animation: viewFade 0.35s ease; }
+    @keyframes viewFade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ==========================================================================
+       4. SECTION A — FULL-VIEWPORT HERO
+       ========================================================================== */
+    .hero-section {
+      position: relative; width: 100%; height: 100svh; min-height: 560px;
+      background:
+        radial-gradient(ellipse 62% 55% at 50% 72%, rgba(20, 84, 70, 0.55) 0%, rgba(13, 59, 49, 0.28) 42%, rgba(5, 20, 17, 0) 76%),
+        linear-gradient(180deg, #051411 0%, #092721 55%, #040F0D 100%);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; color: #fff;
+    }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s 1.2s; display: flex; align-items: center; padding: 0 max(28px, calc((100vw - 1240px) / 2 + 28px)); }
+    .hero-slide.active { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+    .hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transform: scale(1.14); }
+    .hero-slide.active .hero-bg { animation: kenburns 9s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.14) translate3d(1.5%, 1%, 0); } to { transform: scale(1) translate3d(0,0,0); } }
+    .hero-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(4,15,13,.9) 0%, rgba(6,26,22,.62) 48%, rgba(6,26,22,.2) 100%),
+                  radial-gradient(ellipse 60% 55% at 78% 78%, rgba(20,84,70,.35), transparent 70%); }
+    .hero-grain { position: absolute; inset: 0; z-index: 1; opacity: .07; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+    .hero-copy { position: relative; z-index: 2; max-width: 620px; }
+    .hero-copy > * { opacity: 0; transform: translateY(30px); }
+    .hero-slide.active .hero-copy > * { animation: rise 1s var(--ease) forwards; }
+    .hero-slide.active .hero-copy > *:nth-child(1) { animation-delay: .35s; }
+    .hero-slide.active .hero-copy > *:nth-child(2) { animation-delay: .5s; }
+    .hero-slide.active .hero-copy > *:nth-child(3) { animation-delay: .68s; }
+    .hero-slide.active .hero-copy > *:nth-child(4) { animation-delay: .85s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500; color: #9fd6c6; margin-bottom: 22px; }
+    .hero-kicker::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+    .hero-title { font-size: clamp(38px, 6vw, 78px); line-height: 1.02; font-weight: 300; letter-spacing: -.02em; margin-bottom: 22px; }
+    .hero-title em { font-style: normal; font-weight: 700; color: #fff; }
+    .hero-text { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.78); max-width: 440px; margin-bottom: 34px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-top, .hero-bottom { position: absolute; left: 0; right: 0; z-index: 3; padding: 0 max(28px, calc((100vw - 1240px) / 2 + 28px)); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .hero-top { top: 0; padding-top: 84px; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .hero-top .live { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-top .live i { width: 6px; height: 6px; background: #5be3b8; display: inline-block; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(91,227,184,.6); } 50% { opacity: .6; box-shadow: 0 0 0 7px rgba(91,227,184,0); } }
+    .hero-bottom { bottom: 0; padding-bottom: 30px; }
+    .hero-pager { display: flex; align-items: center; gap: 18px; }
+    .hero-dots { display: flex; gap: 10px; }
+    .hero-dot { width: 9px; height: 9px; border: 1px solid rgba(255,255,255,.7); padding: 0; transition: background .3s, transform .3s; }
+    .hero-dot.active { background: #fff; transform: scale(1.25); }
+    .hero-count { font-size: 11px; letter-spacing: .18em; color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+    .hero-progress { flex: 1; max-width: 220px; height: 1px; background: rgba(255,255,255,.25); overflow: hidden; }
+    .hero-progress span { display: block; height: 100%; background: #fff; width: 0; }
+    .hero-progress span.run { animation: progress 6.5s linear forwards; }
+    @keyframes progress { to { width: 100%; } }
+    .hero-arrows { display: flex; gap: 8px; }
+    .hero-arrow { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: background .25s, color .25s; }
+    .hero-arrow:hover { background: #fff; color: var(--emerald); }
+    .hero-arrow svg { width: 15px; height: 15px; }
+    .scroll-cue { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .scroll-cue i { width: 1px; height: 34px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+    .scroll-cue i::after { content: ""; position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: #fff; animation: scrollcue 1.8s infinite; }
+    @keyframes scrollcue { to { top: 100%; } }
+
+    /* ==========================================================================
+       5. BUTTONS
+       ========================================================================== */
+    .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; padding: 0 28px; background: var(--emerald); color: #fff; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; border: 1px solid var(--emerald); transition: color .35s, border-color .35s; z-index: 0; white-space: nowrap; }
+    .btn::before { content: ""; position: absolute; inset: 0; background: var(--emerald-hover); transform: translateX(-101%); transition: transform .45s var(--ease); z-index: -1; }
+    .btn:hover::before { transform: none; }
+    .btn-white { background: #fff; color: var(--emerald); border-color: #fff; }
+    .btn-white::before { background: #d9f0e8; }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+    .btn-ghost::before { background: rgba(255,255,255,.14); }
+    .btn-line { background: transparent; color: var(--emerald); border-color: var(--emerald); }
+    .btn-line::before { background: var(--emerald); }
+    .btn-line:hover { color: #fff; }
+    .btn svg { width: 14px; height: 14px; transition: transform .3s; }
+    .btn:hover svg { transform: translateX(4px); }
+    .btn[disabled] { opacity: .7; pointer-events: none; }
+
+    /* ==========================================================================
+       6. MARQUEE
+       ========================================================================== */
+    .marquee { background: var(--emerald); color: #cfeee3; overflow: hidden; border-bottom: 1px solid var(--emerald-dark); direction: ltr; }
+    .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item { padding: 16px 34px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 34px; white-space: nowrap; }
+    .marquee-item::after { content: ""; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ==========================================================================
+       7. SECTION SHELLS & REVEAL MOTION
+       ========================================================================== */
+    .section { padding: 96px 28px; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--emerald); font-weight: 600; margin-bottom: 14px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--emerald); }
+    .sec-title { font-size: clamp(28px, 3.6vw, 46px); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; }
+    .sec-title b { font-weight: 700; }
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+    .img-reveal { clip-path: inset(0 0 100% 0); transition: clip-path 1.2s var(--ease); transition-delay: var(--d, 0s); }
+    .img-reveal.in { clip-path: inset(0 0 0 0); }
+    .img-reveal img { transform: scale(1.25); transition: transform 1.8s var(--ease); transition-delay: var(--d, 0s); }
+    .img-reveal.in img { transform: scale(1); }
+
+    /* ==========================================================================
+       8. PRODUCT CARDS (MOTION)
+       ========================================================================== */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .card { position: relative; background: var(--bg-white); overflow: hidden; }
+    .card-media { position: relative; display: block; aspect-ratio: 1 / 1; background: var(--bg-gray); overflow: hidden; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); will-change: transform; }
+    .card:hover .card-media img { transform: scale(1.09); }
+    .badge { position: absolute; top: 14px; inset-inline-start: 14px; z-index: 2; background: var(--emerald); color: #fff; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; padding: 5px 9px; font-weight: 600; }
+    .badge.sale { background: #fff; color: var(--emerald); }
+    .wish { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 3; width: 34px; height: 34px; background: rgba(255,255,255,.92); display: inline-flex; align-items: center; justify-content: center; transition: transform .3s var(--ease), background .3s; }
+    .wish svg { width: 15px; height: 15px; fill: none; stroke: var(--ink); stroke-width: 1.6; transition: fill .3s, stroke .3s; }
+    .wish:hover { transform: scale(1.1); }
+    .wish.on svg { fill: var(--emerald); stroke: var(--emerald); }
+    .wish.pop { animation: heartpop .55s var(--ease); }
+    @keyframes heartpop { 0%{transform:scale(1)} 35%{transform:scale(1.45)} 100%{transform:scale(1)} }
+    .quick-add { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 46px; background: var(--emerald); color: #fff; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; transform: translateY(101%); transition: transform .5s var(--ease), background .25s; }
+    .card:hover .quick-add { transform: translateY(0); }
+    .quick-add:hover { background: var(--emerald-hover); }
+    @media (hover: none) { .quick-add { transform: none; position: static; width: 100%; } }
+    .card-body { padding: 18px 18px 20px; position: relative; }
+    .card-body::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--emerald); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+    .card:hover .card-body::before { transform: scaleX(1); }
+    .card-brand { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .card-name { font-size: 14px; font-weight: 600; margin-bottom: 12px; letter-spacing: -.01em; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .swatches { display: flex; gap: 6px; }
+    .sw { width: 11px; height: 11px; border: 1px solid rgba(0,0,0,.15); display: inline-block; transition: transform .3s var(--ease); }
+    .card:hover .sw { transform: translateY(-2px); }
+    .card:hover .sw:nth-child(2) { transition-delay: .05s; }
+    .card:hover .sw:nth-child(3) { transition-delay: .1s; }
+    .price { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .price s { color: var(--muted); font-weight: 400; margin-inline-end: 8px; font-size: 11px; }
+
+    /* ==========================================================================
+       9. CATEGORY TILES
+       ========================================================================== */
+    .tiles { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+    .tile { position: relative; height: 520px; overflow: hidden; color: #fff; display: block; background: var(--emerald-dark); }
+    .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; filter: brightness(.8); }
+    .tile:hover img { transform: scale(1.08); filter: brightness(.65); }
+    .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(4,15,13,.85)); }
+    .tile-info { position: absolute; z-index: 2; inset-inline: 28px; bottom: 28px; display: flex; align-items: flex-end; justify-content: space-between; }
+    .tile-info h3 { font-size: 26px; font-weight: 300; letter-spacing: -.01em; }
+    .tile-info small { display: block; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: #9fd6c6; margin-bottom: 6px; }
+    .tile-arrow { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.5); display: inline-flex; align-items: center; justify-content: center; transition: background .3s, color .3s, transform .5s var(--ease); }
+    .tile:hover .tile-arrow { background: #fff; color: var(--emerald); transform: rotate(-45deg); }
+    .tile-arrow svg { width: 16px; height: 16px; }
+
+    /* ==========================================================================
+       10. LOOKBOOK (PARALLAX)
+       ========================================================================== */
+    .lookbook { background: var(--emerald-dark); color: #fff; overflow: hidden; }
+    .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; margin-top: 56px; }
+    .look-item { overflow: hidden; aspect-ratio: 3 / 4; position: relative; }
+    .look-item:nth-child(even) { margin-top: 56px; }
+    .look-item img { width: 100%; height: 118%; object-fit: cover; will-change: transform; filter: saturate(.85); }
+    .look-p { max-width: 460px; color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.7; }
+    .lookbook .eyebrow { color: #9fd6c6; }
+    .lookbook .eyebrow::before { background: #9fd6c6; }
+
+    /* ==========================================================================
+       11. SERVICES
+       ========================================================================== */
+    .srv-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .srv-media { position: relative; }
+    .srv-media .main { aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-gray); }
+    .srv-media .main img, .srv-media .sub img { width: 100%; height: 100%; object-fit: cover; }
+    .srv-media .sub { position: absolute; width: 46%; aspect-ratio: 1; inset-inline-end: -36px; bottom: -36px; border: 8px solid var(--bg-page); overflow: hidden; background: var(--bg-gray); }
+    .srv-list { margin-top: 36px; border-top: 1px solid var(--border); }
+    .srv-item { display: grid; grid-template-columns: 46px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--border); position: relative; transition: padding .4s var(--ease); }
+    .srv-item:hover { padding-inline-start: 14px; }
+    .srv-item::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; width: 2px; background: var(--emerald); transform: scaleY(0); transition: transform .4s var(--ease); }
+    .srv-item:hover::before { transform: scaleY(1); }
+    .srv-num { font-size: 11px; letter-spacing: .12em; color: var(--emerald); font-weight: 700; padding-top: 3px; }
+    .srv-item h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+    .srv-item p { color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 96px; }
+    .stat { background: #fff; padding: 36px 24px; text-align: center; }
+    .stat b { display: block; font-size: 40px; font-weight: 300; color: var(--emerald); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+    /* ==========================================================================
+       12. CONTACT & FOOTER
+       ========================================================================== */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .contact-info, .contact-form { background: #fff; padding: 48px; }
+    .info-row { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .info-row:first-of-type { border-top: 1px solid var(--border); margin-top: 28px; }
+    .info-row span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+    .field { display: block; margin-bottom: 18px; position: relative; }
+    .field label { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid var(--border); background: #fff; padding: 12px 14px; outline: none; transition: border-color .25s, box-shadow .25s; }
+    .field textarea { resize: vertical; min-height: 96px; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(13,59,49,.1); }
+    .field .err { display: none; color: #b3261e; font-size: 11px; margin-top: 4px; }
+    .field.bad input, .field.bad select, .field.bad textarea { border-color: #b3261e; animation: shake .4s; }
+    .field.bad .err { display: block; }
+    @keyframes shake { 20%,60% { transform: translateX(-5px); } 40%,80% { transform: translateX(5px); } }
+    footer { background: var(--emerald-dark); color: rgba(255,255,255,.65); padding: 56px 28px 28px; }
+    .foot-inner { max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    footer .brand-wordmark { color: #fff; }
+    footer p { max-width: 320px; margin-top: 14px; font-size: 12px; line-height: 1.7; }
+    .foot-links { display: flex; gap: 28px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; flex-wrap: wrap; align-items: flex-start; }
+    .foot-links a:hover { color: #fff; }
+    .foot-copy { max-width: 1240px; margin: 22px auto 0; font-size: 11px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* ==========================================================================
+       13. SHOP & PRODUCT VIEWS
+       ========================================================================== */
+    .page-head { background: var(--emerald); color: #fff; padding: 64px 28px 56px; position: relative; overflow: hidden; }
+    .page-head::after { content: ""; position: absolute; inset-inline-end: -80px; top: -80px; width: 340px; height: 340px; border: 1px solid rgba(255,255,255,.1); transform: rotate(45deg); }
+    .page-head .eyebrow { color: #9fd6c6; } .page-head .eyebrow::before { background: #9fd6c6; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { height: 36px; padding: 0 18px; border: 1px solid var(--border); background: #fff; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; transition: all .25s; }
+    .chip:hover { border-color: var(--emerald); }
+    .chip.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+    .sort select { border: 1px solid var(--border); background: #fff; height: 36px; padding: 0 12px; outline: none; }
+    .count-lbl { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+    .pv { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+    .pv-media { position: relative; aspect-ratio: 1; background: var(--bg-gray); overflow: hidden; cursor: zoom-in; }
+    .pv-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease-out; }
+    .crumbs { font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 28px; }
+    .crumbs a:hover { color: var(--emerald); }
+    .pv h1 { font-size: 40px; font-weight: 300; letter-spacing: -.02em; line-height: 1.1; margin: 6px 0 14px; }
+    .pv .price { font-size: 22px; margin-bottom: 20px; }
+    .pv-desc { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 28px; max-width: 460px; }
+    .opt-lbl { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .opt-row { display: flex; gap: 10px; margin-bottom: 24px; }
+    .sw-btn { width: 30px; height: 30px; border: 1px solid rgba(0,0,0,.2); position: relative; transition: transform .3s var(--ease); }
+    .sw-btn.active { transform: scale(1.12); }
+    .sw-btn.active::after { content: ""; position: absolute; inset: -5px; border: 1px solid var(--emerald); border-radius: 50%; }
+    .size-btn { min-width: 54px; height: 40px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 600; transition: all .25s; }
+    .size-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .buy-row { display: flex; gap: 12px; margin-bottom: 30px; flex-wrap: wrap; }
+    .buy-actions { display: flex; flex: 1; min-width: 320px; gap: 10px; }
+    .buy-actions .btn { flex: 1; min-width: 0; padding: 0 16px; }
+    .cod-note { margin: -18px 0 30px; color: var(--muted); font-size: 11px; }
+    .cod-note b { color: var(--emerald); font-size: 10px; letter-spacing: .12em; margin-inline-end: 8px; }
+    .qty { display: inline-flex; border: 1px solid var(--border); height: 46px; background: #fff; }
+    .qty button { width: 40px; font-size: 16px; transition: background .2s; } .qty button:hover { background: var(--bg-gray); }
+    .qty span { width: 38px; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .perks { border-top: 1px solid var(--border); }
+    .perk { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+    .perk i { width: 6px; height: 6px; background: var(--emerald); transform: rotate(45deg); flex: none; }
+
+    /* ==========================================================================
+       14. CART DRAWER, CHECKOUT MODAL, TOAST
+       ========================================================================== */
+    .overlay { position: fixed; inset: 0; background: rgba(6,26,22,.55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .4s; z-index: 200; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; width: min(440px, 100%); background: #fff; z-index: 210; transform: translateX(105%); transition: transform .55s var(--ease); display: flex; flex-direction: column; }
+    .drawer.open { transform: none; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; border-bottom: 1px solid var(--border); }
+    .drawer-head h3 { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 8px 26px; }
+    .free-bar { padding: 16px 26px; background: var(--bg-page); border-bottom: 1px solid var(--border); font-size: 11.5px; }
+    .free-track { height: 3px; background: var(--border); margin-top: 8px; overflow: hidden; }
+    .free-track span { display: block; height: 100%; background: var(--emerald); width: 0; transition: width .8s var(--ease); }
+    .ci { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); animation: ciIn .5s var(--ease) both; align-items: start; }
+    @keyframes ciIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+    .ci img { width: 76px; height: 76px; object-fit: cover; background: var(--bg-gray); }
+    .ci h4 { font-size: 13px; font-weight: 600; }
+    .ci small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; margin: 3px 0 10px; }
+    .ci .qty { height: 30px; } .ci .qty button { width: 28px; } .ci .qty span { width: 28px; font-size: 12px; }
+    .ci .rm { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: underline; }
+    .ci .rm:hover { color: #b3261e; }
+    .ci.out { animation: ciOut .35s ease forwards; } @keyframes ciOut { to { opacity: 0; transform: translateX(40px); height: 0; padding: 0; } }
+    .empty { text-align: center; padding: 70px 10px; color: var(--muted); }
+    .empty svg { width: 54px; height: 54px; stroke: var(--border); fill: none; stroke-width: 1.2; margin: 0 auto 16px; }
+    .drawer-foot { border-top: 1px solid var(--border); padding: 20px 26px 26px; }
+    .row-sum { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 8px; color: var(--muted); }
+    .row-sum.total { color: var(--ink); font-weight: 700; font-size: 15px; margin: 14px 0 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .modal { position: fixed; z-index: 220; top: 50%; left: 50%; width: min(900px, 94vw); max-height: 92vh; overflow: auto; background: #fff; transform: translate(-50%, -46%) scale(.97); opacity: 0; pointer-events: none; transition: transform .5s var(--ease), opacity .4s; display: grid; grid-template-columns: 1.15fr 1fr; }
+    .modal.open { transform: translate(-50%, -50%); opacity: 1; pointer-events: auto; }
+    .modal-form { padding: 38px; }
+    .modal-sum { background: var(--bg-page); padding: 38px 32px; border-inline-start: 1px solid var(--border); }
+    .modal h3 { font-size: 22px; font-weight: 300; letter-spacing: -.01em; margin-bottom: 24px; }
+    .radio-row { display: grid; gap: 8px; margin-bottom: 18px; }
+    .radio { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); padding: 12px 14px; cursor: pointer; transition: border-color .25s, background .25s; font-size: 12.5px; }
+    .radio:has(input:checked) { border-color: var(--emerald); background: rgba(13,59,49,.05); }
+    .radio input { accent-color: var(--emerald); margin-inline-end: 10px; }
+    .radio .l { display: flex; align-items: center; }
+    .payment-method { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-block: 1px solid var(--border); margin-bottom: 18px; font-size: 12px; }
+    .payment-method span { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .payment-method strong { font-weight: 600; text-align: end; }
+    .note { font-size: 11px; color: var(--muted); margin-top: 10px; }
+    .sum-item { display: flex; gap: 12px; align-items: center; font-size: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .sum-item img { width: 46px; height: 46px; object-fit: cover; }
+    .sum-item div { flex: 1; } .sum-item b { font-variant-numeric: tabular-nums; }
+    .close-x { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 5; }
+    .btn .bar { position: absolute; inset: 0; background: rgba(255,255,255,.22); transform: scaleX(0); transform-origin: left; z-index: 0; }
+    .btn.loading .bar { animation: progress 1.6s var(--ease) forwards; }
+    .toast { position: fixed; bottom: 26px; inset-inline-start: 50%; transform: translate(-50%, 30px); background: var(--emerald-dark); color: #fff; padding: 14px 22px; font-size: 12px; z-index: 400; opacity: 0; pointer-events: none; transition: all .5s var(--ease); display: flex; align-items: center; gap: 10px; border-inline-start: 3px solid var(--gold); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .fly { position: fixed; z-index: 500; object-fit: cover; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+
+    /* ==========================================================================
+       15. PURCHASE CONFIRMATION EVENT
+       ========================================================================== */
+    .success { position: fixed; inset: 0; z-index: 300; background: radial-gradient(ellipse 70% 60% at 50% 40%, #145446 0%, #0D3B31 45%, #061A16 100%); color: #fff; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .6s; overflow: auto; padding: 30px 20px; }
+    .success.open { opacity: 1; pointer-events: auto; }
+    .success-box { width: min(520px, 100%); text-align: center; position: relative; z-index: 2; }
+    .ok-mark { width: 120px; height: 120px; margin: 0 auto 28px; position: relative; }
+    .ok-mark svg { width: 100%; height: 100%; overflow: visible; }
+    .ok-frame { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 340; stroke-dashoffset: 340; }
+    .ok-fill { fill: #fff; opacity: 0; transform-origin: center; transform: scale(.4); }
+    .ok-check { fill: none; stroke: var(--emerald); stroke-width: 5; stroke-linecap: square; stroke-dasharray: 70; stroke-dashoffset: 70; }
+    .success.open .ok-frame { animation: draw 1s .3s var(--ease) forwards; }
+    .success.open .ok-fill { animation: fillIn .5s 1.1s var(--ease) forwards; }
+    .success.open .ok-check { animation: draw .5s 1.35s var(--ease) forwards; }
+    .success.open .ok-mark::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.5); animation: ring 1.6s 1.3s var(--ease) 2; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fillIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes ring { from { transform: scale(1); opacity: 1; } to { transform: scale(2); opacity: 0; } }
+    .success .anim { opacity: 0; transform: translateY(22px); }
+    .success.open .anim { animation: rise .9s var(--ease) forwards; animation-delay: calc(1.5s + var(--i, 0) * .14s); }
+    .ok-kicker { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: #9fd6c6; margin-bottom: 14px; }
+    .ok-title { font-size: clamp(30px, 5vw, 46px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 14px; }
+    .ok-title b { font-weight: 700; }
+    .ok-sub { color: rgba(255,255,255,.75); font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+    .ticket { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); padding: 22px 24px; text-align: start; margin-bottom: 26px; backdrop-filter: blur(6px); }
+    .ticket-row { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; padding: 6px 0; color: rgba(255,255,255,.8); }
+    .ticket-row b { color: #fff; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+    .ticket-thumbs { display: flex; gap: 8px; margin: 14px 0 6px; padding-bottom: 14px; border-bottom: 1px dashed rgba(255,255,255,.25); }
+    .ticket-thumbs img { width: 52px; height: 52px; object-fit: cover; opacity: 0; transform: scale(.4) rotate(-12deg); }
+    .success.open .ticket-thumbs img { animation: thumbPop .6s var(--ease) forwards; animation-delay: calc(2.1s + var(--k) * .12s); }
+    @keyframes thumbPop { to { opacity: 1; transform: none; } }
+    .steps { display: flex; align-items: center; margin-bottom: 30px; }
+    .step { flex: 1; text-align: center; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); position: relative; }
+    .step i { display: block; width: 12px; height: 12px; margin: 0 auto 8px; border: 1px solid rgba(255,255,255,.5); background: transparent; position: relative; z-index: 1; }
+    .step.done { color: #fff; } .step.done i { background: #fff; border-color: #fff; }
+    .step.now i { border-color: #5be3b8; animation: pulse 1.6s infinite; }
+    .step:not(:last-child)::after { content: ""; position: absolute; top: 6px; inset-inline-start: 50%; width: 100%; height: 1px; background: rgba(255,255,255,.25); }
+    .step.done:not(:last-child)::after { background: #fff; }
+    .confetti { position: absolute; top: -20px; width: 9px; height: 14px; opacity: 0; animation: fall linear forwards; z-index: 1; pointer-events: none; }
+    @keyframes fall { 0% { opacity: 1; transform: translate3d(0,-20px,0) rotate(0); } 100% { opacity: 0; transform: translate3d(var(--x), 110vh, 0) rotate(var(--r)); } }
+    .burst { position: absolute; left: 50%; top: 22%; width: 6px; height: 6px; background: #fff; opacity: 0; pointer-events: none; z-index: 1; }
+    .success.open .burst { animation: burst 1.2s 1.1s var(--ease) forwards; }
+    @keyframes burst { 0% { opacity: 1; transform: translate(0,0) scale(1); } 100% { opacity: 0; transform: translate(var(--bx), var(--by)) scale(.2) rotate(180deg); } }
+
+    /* ==========================================================================
+       16. RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .tiles { grid-template-columns: 1fr 1fr; } .tiles .tile:first-child { grid-column: 1 / -1; } .tile { height: 420px; }
+      .look-grid { grid-template-columns: repeat(2, 1fr); } .look-item:nth-child(even) { margin-top: 0; }
+      .srv-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 56px; }
+      .pv { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+      .pv > div { min-width: 0; }
+      .contact-wrap { gap: 1px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .srv-media .sub { inset-inline-end: 12px; }
+    }
+    @media (max-width: 860px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .nav-links { position: fixed; top: var(--nav-h); left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--border); transform: translateY(-8px); opacity: 0; pointer-events: none; transition: all .3s var(--ease); z-index: 98; }
+      .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+      .nav-link { padding: 16px 28px; border-bottom: 1px solid var(--border-nav); }
+      .modal { grid-template-columns: 1fr; } .modal-sum { border-inline-start: 0; border-top: 1px solid var(--border); }
+      .hero-top .live, .scroll-cue, .hero-progress { display: none; }
+    }
+    @media (max-width: 560px) {
+      .section { padding: 64px 20px; } .nav-inner { padding: 0 16px; gap: 10px; } .nav-actions { gap: 12px; }
+      .bag-label { display: none; }
+      .tiles { grid-template-columns: 1fr; } .tile { height: 340px; }
+      .contact-info, .contact-form, .modal-form { padding: 28px 22px; }
+      .info-row { grid-template-columns: 1fr; gap: 4px; }
+      .buy-actions { flex-basis: 100%; min-width: 0; }
+      .hero-arrows { display: none; } .hero-bottom { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition-duration: .001s !important; }
+      .reveal, .img-reveal { opacity: 1; transform: none; clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand-wordmark" href="#/" aria-label="GREEN EYE">
+      <img class="brand-logo" src="assets/images/greeneye.png" alt="GREEN EYE">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" data-route="home" href="#/" data-i18n="nav_home">Accueil</a>
+      <a class="nav-link" data-route="shop" href="#/shop" data-i18n="nav_shop">Boutique</a>
+      <a class="nav-link" data-route="services" href="#/services" data-i18n="nav_services">Services</a>
+      <a class="nav-link" data-route="lookbook" href="#/lookbook" data-i18n="nav_lookbook">Lookbook</a>
+      <a class="nav-link" data-route="contact" href="#/contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="bag-btn" id="bagBtn"><span class="bag-label" data-i18n="bag">Panier</span><span class="bag-count" id="bagCount">0</span></button>
+      <button class="icon-btn mobile-menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+<!-- ============================ HOME VIEW ============================ -->
+<main class="view active" id="view-home">
+
+  <section class="hero-section" id="hero">
+    <div class="hero-grain"></div>
+    <div class="hero-overlay"></div>
+    <div id="heroSlides"></div>
+    <div class="hero-top">
+      <span class="live"><i></i><span data-i18n="hero_label">Opticien lunetier — Bordj Bou Arreridj</span></span>
+      <span>Est. 2026</span>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-pager">
+        <div class="hero-dots" id="heroDots"></div>
+        <span class="hero-count" id="heroCount">01 / 03</span>
+        <div class="hero-progress"><span id="heroProg"></span></div>
+      </div>
+      <div class="scroll-cue"><span data-i18n="scroll">Défiler</span><i></i></div>
+      <div class="hero-arrows">
+        <button class="hero-arrow" id="heroPrev" aria-label="Prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+        <button class="hero-arrow" id="heroNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section class="section" id="best">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="best_k">Sélection</div>
+          <h2 class="sec-title" data-i18n-html="best_t">Les <b>incontournables</b></h2>
+        </div>
+        <a class="btn btn-line reveal" style="--d:.15s" href="#/shop"><span data-i18n="all_shop">Voir toute la boutique</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <div class="reveal">
+          <div class="eyebrow" data-i18n="cat_k">Univers</div>
+          <h2 class="sec-title" data-i18n-html="cat_t">Choisissez votre <b>regard</b></h2>
+        </div>
+      </div>
+      <div class="tiles">
+        <a class="tile reveal" href="#/shop/sun"><img loading="lazy" data-img="38185097" data-w="900" data-h="1000" alt=""><div class="tile-info"><div><small data-i18n="cat_sun_s">Protection UV400</small><h3 data-i18n="filter_sun">Solaires</h3></div><span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>
+        <a class="tile reveal" style="--d:.12s" href="#/shop/opt"><img loading="lazy" data-img="29811437" data-w="700" data-h="1000" alt=""><div class="tile-info"><div><small data-i18n="cat_opt_s">Verres sur mesure</small><h3 data-i18n="filter_opt">Optique</h3></div><span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>
+        <a class="tile reveal" style="--d:.24s" href="#/services"><img loading="lazy" data-img="5621850" data-w="700" data-h="1000" alt=""><div class="tile-info"><div><small data-i18n="cat_exam_s">En boutique</small><h3 data-i18n="cat_exam">Examen de la vue</h3></div><span class="tile-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></div></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ SHOP VIEW ============================ -->
+<main class="view" id="view-shop">
+  <div class="page-head"><div class="container"><div class="eyebrow">GREEN EYE</div><h1 class="sec-title" style="font-size:clamp(34px,5vw,60px)" data-i18n-html="shop_t">La <b>boutique</b></h1></div></div>
+  <section class="section" style="padding-top:44px">
+    <div class="container">
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <label class="sort"><span data-i18n="sort_l">Trier par</span>
+          <select id="sortSel"><option value="feat" data-i18n="sort_feat">Sélection</option><option value="asc" data-i18n="sort_asc">Prix croissant</option><option value="desc" data-i18n="sort_desc">Prix décroissant</option></select>
+        </label>
+      </div>
+      <div class="count-lbl" id="shopCount"></div>
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ PRODUCT VIEW ============================ -->
+<main class="view" id="view-product">
+  <section class="section" style="padding-top:44px"><div class="container" id="productWrap"></div></section>
+</main>
+
+<main class="view" id="view-services">
+  <div class="page-head"><div class="container"><div class="eyebrow" data-i18n="srv_k">Savoir-faire</div><h1 class="sec-title" style="font-size:clamp(34px,5vw,60px)" data-i18n-html="srv_t">Une vue <b>précise</b>, un service sur mesure</h1></div></div>
+  <section class="section" id="services">
+    <div class="container">
+      <div class="srv-wrap">
+        <div class="srv-media">
+          <div class="main img-reveal"><img loading="lazy" data-img="5621863" data-w="900" data-h="1100" alt=""></div>
+          <div class="sub img-reveal" style="--d:.5s"><img loading="lazy" data-img="5752328" data-w="500" data-h="500" alt=""></div>
+        </div>
+        <div>
+          <div class="reveal"><div class="eyebrow" data-i18n="srv_k">Savoir-faire</div><h2 class="sec-title" data-i18n-html="srv_t">Une vue <b>précise</b>,<br>un service sur mesure</h2></div>
+          <div class="srv-list" id="srvList"></div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+</main>
+
+<main class="view" id="view-lookbook">
+  <section class="section lookbook" id="lookbook">
+    <div class="container">
+      <div class="reveal"><div class="eyebrow" data-i18n="look_k">Lookbook</div></div>
+      <div style="display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end">
+        <h1 class="sec-title reveal" style="--d:.1s;font-size:clamp(34px,5vw,64px)" data-i18n-html="look_t">Voir autrement.<br><b>Être vu.</b></h1>
+        <p class="look-p reveal" style="--d:.2s" data-i18n="look_p">Des lignes précises, des matières nobles, une signature émeraude. Chaque monture est choisie pour révéler votre personnalité.</p>
+      </div>
+      <div class="look-grid">
+        <div class="look-item img-reveal"><img loading="lazy" data-parallax="0.08" data-img="36619825" data-w="700" data-h="1000" alt=""></div>
+        <div class="look-item img-reveal" style="--d:.15s"><img loading="lazy" data-parallax="0.14" data-img="26100578" data-w="700" data-h="1000" alt=""></div>
+        <div class="look-item img-reveal" style="--d:.3s"><img loading="lazy" data-parallax="0.08" data-img="8448592" data-w="700" data-h="1000" alt=""></div>
+        <div class="look-item img-reveal" style="--d:.45s"><img loading="lazy" data-parallax="0.14" data-img="31820716" data-w="700" data-h="1000" alt=""></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main class="view" id="view-contact">
+  <div class="page-head"><div class="container"><div class="eyebrow" data-i18n="ct_k">Contact</div><h1 class="sec-title" style="font-size:clamp(34px,5vw,60px)" data-i18n-html="ct_t">Passez nous <b>voir</b></h1></div></div>
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-wrap reveal">
+        <div class="contact-info">
+          <p style="color:var(--muted);max-width:380px;line-height:1.7" data-i18n="ct_p">Essayez les montures en boutique, faites contrôler votre vue et repartez avec des lunettes parfaitement ajustées.</p>
+          <div class="info-row"><span data-i18n="ct_addr">Adresse</span><div>GREEN EYE — Opticien Lunetier<br>Bordj Bou Arreridj, Algérie</div></div>
+          <div class="info-row"><span data-i18n="ct_phone">Téléphone</span><div dir="ltr" style="text-align:start">+213 000 00 00 00</div></div>
+          <div class="info-row"><span data-i18n="ct_hours">Horaires</span><div data-i18n-html="ct_hours_v">Sam — Jeu : 09:00 – 19:00<br>Vendredi : fermé</div></div>
+          <div style="margin-top:28px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bordj+Bou+Arreridj"><span data-i18n="ct_map">Itinéraire</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <h3 style="font-size:22px;font-weight:300;margin-bottom:24px" data-i18n="ct_form">Prendre rendez-vous</h3>
+          <div class="field"><label data-i18n="co_name">Nom complet</label><input name="n" required><div class="err" data-i18n="err_name">Veuillez saisir votre nom.</div></div>
+          <div class="field"><label data-i18n="co_phone">Téléphone</label><input name="p" inputmode="tel" required dir="ltr"><div class="err" data-i18n="err_phone">Numéro invalide (ex : 0555 12 34 56).</div></div>
+          <div class="field"><label data-i18n="ct_msg">Message</label><textarea name="m"></textarea></div>
+          <button class="btn" type="submit" style="width:100%"><span data-i18n="ct_send">Envoyer la demande</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div><a class="brand-wordmark" href="#/" aria-label="GREEN EYE"><img class="brand-logo" src="assets/images/greeneye.png" alt="GREEN EYE"></a><p data-i18n="foot_p">Opticien lunetier à Bordj Bou Arreridj. Montures sélectionnées, verres de précision, service sur mesure.</p></div>
+    <div class="foot-links">
+      <a href="#/shop" data-i18n="nav_shop">Boutique</a><a href="#/services" data-i18n="nav_services">Services</a><a href="#/lookbook" data-i18n="nav_lookbook">Lookbook</a><a href="#/contact" data-i18n="nav_contact">Contact</a>
+    </div>
+  </div>
+  <div class="foot-copy"><span>© 2026 GREEN EYE</span><span data-i18n="foot_r">Tous droits réservés</span></div>
+</footer>
+
+<!-- ============================ CART / CHECKOUT / SUCCESS ============================ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="drawer-head"><h3 data-i18n="cart_t">Votre panier</h3><button class="icon-btn" id="drawerClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="free-bar" id="freeBar"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="modal" id="checkout" role="dialog" aria-modal="true">
+  <button class="icon-btn close-x" id="coClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <form class="modal-form" id="coForm" novalidate>
+    <h3 data-i18n="co_t">Finaliser la commande</h3>
+    <div class="field"><label data-i18n="co_name">Nom complet</label><input name="name" autocomplete="name"><div class="err" data-i18n="err_name">Veuillez saisir votre nom.</div></div>
+    <div class="field"><label data-i18n="co_phone">Téléphone</label><input name="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05 55 12 34 56"><div class="err" data-i18n="err_phone">Numéro invalide (ex : 0555 12 34 56).</div></div>
+    <div class="field"><label data-i18n="co_wilaya">Wilaya</label><select name="wilaya" id="wilaya"></select><div class="err" data-i18n="err_wilaya">Choisissez votre wilaya.</div></div>
+    <div class="radio-row">
+      <label class="radio"><span class="l"><input type="radio" name="deliv" value="home" checked><span data-i18n="co_home">Livraison à domicile</span></span><b id="homeFee"></b></label>
+      <label class="radio"><span class="l"><input type="radio" name="deliv" value="shop"><span data-i18n="co_shop">Retrait en boutique</span></span><b data-i18n="free">Gratuit</b></label>
+    </div>
+    <div class="payment-method"><span data-i18n="co_payment_label">Mode de paiement</span><strong id="paymentMethod">Paiement à la livraison (COD)</strong></div>
+    <div class="field" id="addrField"><label data-i18n="co_addr">Adresse</label><input name="addr" autocomplete="street-address"><div class="err" data-i18n="err_addr">Adresse requise pour la livraison.</div></div>
+    <div class="note" data-i18n="co_note">Aucun paiement en ligne requis.</div>
+    <button class="btn" type="submit" id="coSubmit" style="width:100%;margin-top:22px"><span class="bar"></span><span id="coSubmitTxt" style="position:relative;z-index:1" data-i18n="co_confirm">Confirmer la commande</span></button>
+  </form>
+  <div class="modal-sum"><h3 data-i18n="co_sum">Récapitulatif</h3><div id="coItems"></div><div id="coTotals" style="margin-top:18px"></div></div>
+</div>
+
+<div class="success" id="success" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==========================================================================
+   DATA
+   ========================================================================== */
+const IMG = id => `assets/images/${id}.jpeg`;
+const PRODUCTS = [
+  { id:1, name:'Aviator Noir',     cat:'sun', price:14500, img:33927043, colors:['#111111','#8A6D3B','#0D3B31'], tag:'new', feat:true,
+    fr:'Monture aviateur en métal léger, verres polarisés catégorie 3.' },
+  { id:2, name:'Gold Rim Classic', cat:'sun', price:18900, old:22000, img:38185097, colors:['#C9A24B','#111111'], tag:'sale', feat:true,
+    fr:'Fine monture dorée, branches souples et plaquettes réglables.' },
+  { id:3, name:'Amber Metal',      cat:'sun', price:16200, img:32677205, colors:['#7a4a22','#C9A24B','#111111'],
+    fr:'Verres ambrés dégradés, branches métal ajourées.' },
+  { id:4, name:'Silver Edge',      cat:'sun', price:13800, img:30271002, colors:['#B8BEC2','#111111'],
+    fr:'Silhouette épurée en acier argenté, finition satinée.' },
+  { id:5, name:'Rouge Atelier',    cat:'opt', price:11900, img:36310717, colors:['#8e1b1b','#111111','#0D3B31'], tag:'new', feat:true,
+    fr:'Acétate rouge profond, façonné à la main. Verres correcteurs sur mesure.' },
+  { id:6, name:'Or & Soie',        cat:'opt', price:15400, img:29811437, colors:['#C9A24B','#B8BEC2'], feat:true,
+    fr:'Monture fine aux détails dorés, légère pour un confort quotidien.' },
+  { id:7, name:'Cat Eye Doré',     cat:'opt', price:12900, img:29811438, colors:['#C9A24B','#111111','#8e1b1b'],
+    fr:'Forme œil de chat, détails dorés, élégance intemporelle.' },
+  { id:8, name:'Nuit Miroir',      cat:'sun', price:17500, img:11516772, colors:['#111111','#145446'],
+    fr:'Verres miroir sombres, protection UV400 totale.' }
+];
+const SLIDES = [
+  { img:30271002, fr:{k:'Nouvelle collection', t:"L'élégance <em>du regard.</em>", p:'Montures sélectionnées, verres de précision — par votre opticien à Bordj Bou Arreridj.'}, link:'#/shop' },
+  { img:38185097, fr:{k:'Solaires', t:'Le soleil, <em>version signature.</em>', p:'Protection UV400 et lignes intemporelles pour affronter la lumière avec style.'}, link:'#/shop/sun' },
+  { img:5621863, fr:{k:'Optique & examen', t:'Une vue précise. <em>Un style juste.</em>', p:'Examen de la vue, verres sur mesure et ajustage personnalisé directement en boutique.'}, link:'#/shop/opt' }
+];
+const WILAYAS = ['Bordj Bou Arreridj','Sétif','M\'Sila','Alger','Constantine','Béjaïa','Batna','Oran','Jijel','Boumerdès','Tizi Ouzou','Annaba','Blida','Biskra','Skikda','Mila','Tlemcen','Autre'];
+const FEE = 600, FREE_FROM = 20000;
+
+const T = {
+fr:{ nav_home:'Accueil', nav_shop:'Boutique', nav_services:'Services', nav_lookbook:'Lookbook', nav_contact:'Contact', bag:'Panier',
+  hero_label:'Opticien lunetier — Bordj Bou Arreridj', scroll:'Défiler', cta_shop:'Découvrir', cta_visit:'Nous rendre visite',
+  best_k:'Sélection', best_t:'Les <b>incontournables</b>', all_shop:'Voir toute la boutique',
+  cat_k:'Univers', cat_t:'Choisissez votre <b>regard</b>', cat_sun_s:'Protection UV400', cat_opt_s:'Verres sur mesure', cat_exam_s:'En boutique', cat_exam:'Examen de la vue',
+  look_k:'Lookbook', look_t:'Voir autrement.<br><b>Être vu.</b>', look_p:'Des lignes précises, des matières nobles, une signature émeraude. Chaque monture est choisie pour révéler votre personnalité.',
+  srv_k:'Savoir-faire', srv_t:'Une vue <b>précise</b>,<br>un service sur mesure',
+  srv:[['Examen de la vue','Un contrôle complet réalisé en boutique avec un équipement moderne.'],['Verres sur mesure','Unifocaux, progressifs, anti-lumière bleue : le bon verre pour votre usage.'],['Ajustage personnalisé','Chaque monture est réglée à votre visage pour un confort parfait.'],['Réparation & entretien','Ajustements, soudures et nettoyage ultrasons, rapidement.']],
+  stats:[['Années d\'expérience',5,'+'],['Clients satisfaits',2400,'+'],['Wilayas livrées',58,''],['Montures en stock',300,'+']],
+  ct_k:'Contact', ct_t:'Passez nous <b>voir</b>', ct_p:'Essayez les montures en boutique, faites contrôler votre vue et repartez avec des lunettes parfaitement ajustées.',
+  ct_addr:'Adresse', ct_phone:'Téléphone', ct_hours:'Horaires', ct_hours_v:'Sam — Jeu : 09:00 – 19:00<br>Vendredi : fermé', ct_map:'Itinéraire', ct_form:'Prendre rendez-vous', ct_msg:'Message', ct_send:'Envoyer la demande', ct_sent:'Demande envoyée. Nous vous rappelons vite !',
+  foot_p:'Opticien lunetier à Bordj Bou Arreridj. Montures sélectionnées, verres de précision, service sur mesure.', foot_r:'Tous droits réservés',
+  shop_t:'La <b>boutique</b>', filter_all:'Tout', filter_sun:'Solaires', filter_opt:'Optique', sort_l:'Trier par', sort_feat:'Sélection', sort_asc:'Prix croissant', sort_desc:'Prix décroissant', n_items:'modèles',
+  badge_new:'Nouveau', badge_sale:'Promo', add:'Ajouter au panier', buy_now:'Acheter maintenant', cod_payment:'Paiement à la livraison (COD)', back:'Boutique', colour:'Couleur', size:'Taille de monture', qty:'Quantité', related:'Vous aimerez aussi',
+  perks:['Verres correcteurs sur mesure inclus','Garantie 2 ans','Livraison dans les 58 wilayas','Essayage et ajustage en boutique'],
+  cart_t:'Votre panier', empty:'Votre panier est vide.', subtotal:'Sous-total', delivery:'Livraison', total:'Total', checkout:'Commander', remove:'Retirer', free:'Gratuit',
+  free_to:'Plus que {n} pour la livraison offerte', free_ok:'Livraison offerte débloquée ✓', added:'Ajouté au panier', wish_on:'Ajouté aux favoris', wish_off:'Retiré des favoris',
+  co_t:'Finaliser la commande', co_name:'Nom complet', co_phone:'Téléphone', co_wilaya:'Wilaya', co_addr:'Adresse', co_home:'Livraison à domicile', co_shop:'Retrait en boutique', co_payment_label:'Mode de paiement', co_payment_home:'Paiement à la livraison (COD)', co_payment_shop:'Paiement au retrait en boutique', co_note:'Aucun paiement en ligne requis.', co_confirm:'Confirmer la commande', co_proc:'Traitement…', co_sum:'Récapitulatif', co_pick:'— Choisir —',
+  err_name:'Veuillez saisir votre nom.', err_phone:'Numéro invalide (ex : 0555 12 34 56).', err_wilaya:'Choisissez votre wilaya.', err_addr:'Adresse requise pour la livraison.',
+  ok_k:'Commande reçue', ok_t:'Merci, <b>{n}</b>', ok_p:'Votre commande est confirmée. Nous vous appellerons très bientôt pour organiser la remise.', ok_no:'N° de commande', ok_items:'Articles', ok_where:'Destination', ok_payment:'Paiement', ok_total:'Total à payer', ok_shop:'Retrait en boutique',
+  st1:'Confirmée', st2:'Préparation', st3:'Remise', ok_cont:'Continuer mes achats' }
+};
+
+/* ==========================================================================
+   STATE & HELPERS
+   ========================================================================== */
+let cart = JSON.parse(localStorage.getItem('ge_cart') || '[]');
+let checkoutItems = null;
+let wish = new Set(JSON.parse(localStorage.getItem('ge_wish') || '[]'));
+const state = { filter:'all', sort:'feat' };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const t = k => T.fr[k] ?? k;
+const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' DA';
+const getP = id => PRODUCTS.find(p => p.id === +id);
+const save = () => { localStorage.setItem('ge_cart', JSON.stringify(cart)); localStorage.setItem('ge_wish', JSON.stringify([...wish])); };
+const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1.1 8.7 3 5.5 6.2 5.5c1.9 0 3.2 1 3.8 2 .6-1 1.9-2 3.8-2 3.2 0 5.1 3.2 3.7 6.4C19.5 16.4 12 21 12 21Z"/></svg>';
+const XICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* ==========================================================================
+   I18N
+   ========================================================================== */
+function applyLang() {
+  document.documentElement.lang = 'fr';
+  document.documentElement.dir = 'ltr';
+  $$('[data-i18n]').forEach(e => { const v = t(e.dataset.i18n); if (typeof v === 'string') e.textContent = v; });
+  $$('[data-i18n-html]').forEach(e => { const v = t(e.dataset.i18nHtml); if (typeof v === 'string') e.innerHTML = v; });
+  $$('[data-i18n-ph]').forEach(e => e.placeholder = t(e.dataset.i18nPh));
+  buildMarquee(); buildServices(); buildHero(); renderHome(); renderShop(); renderCart(); fillWilayas(); updateHomeFee();
+  const h = location.hash.match(/#\/product\/(\d+)/); if (h) renderProduct(+h[1]);
+  observeAll(); hydrateImgs();
+  if (!$('#checkout').classList.contains('open')) {} else renderCheckoutSummary();
+}
+function hydrateImgs() { $$('img[data-img]').forEach(i => { if (!i.src) i.src = IMG(i.dataset.img, i.dataset.w, i.dataset.h); }); }
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+let hi = 0, hTimer;
+function buildHero() {
+  $('#heroSlides').innerHTML = SLIDES.map((s, i) => `
+    <div class="hero-slide ${i === hi ? 'active' : ''}">
+      <div class="hero-bg" style="background-image:url('${IMG(s.img, 1920, 1080)}')"></div>
+      <div class="hero-copy">
+        <div class="hero-kicker">${s.fr.k}</div>
+        <h1 class="hero-title">${s.fr.t}</h1>
+        <p class="hero-text">${s.fr.p}</p>
+        <div class="hero-ctas"><a class="btn btn-white" href="${s.link}"><span>${t('cta_shop')}</span>${ARROW}</a><a class="btn btn-ghost" href="#/contact"><span>${t('cta_visit')}</span></a></div>
+      </div>
+    </div>`).join('');
+  $('#heroDots').innerHTML = SLIDES.map((_, i) => `<button class="hero-dot dot-round ${i === hi ? 'active' : ''}" data-h="${i}" aria-label="Slide ${i + 1}"></button>`).join('');
+  updateHeroMeta();
+}
+function updateHeroMeta() {
+  $('#heroCount').textContent = String(hi + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+  const p = $('#heroProg'); p.classList.remove('run'); void p.offsetWidth; p.classList.add('run');
+}
+function goHero(n) {
+  hi = (n + SLIDES.length) % SLIDES.length;
+  $$('.hero-slide').forEach((s, i) => s.classList.toggle('active', i === hi));
+  $$('.hero-dot').forEach((d, i) => d.classList.toggle('active', i === hi));
+  updateHeroMeta(); clearInterval(hTimer); hTimer = setInterval(() => goHero(hi + 1), 6500);
+}
+$('#heroNext').onclick = () => goHero(hi + 1);
+$('#heroPrev').onclick = () => goHero(hi - 1);
+$('#heroDots').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (b) goHero(+b.dataset.h); });
+let tx = 0; const hero = $('#hero');
+hero.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+hero.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) goHero(hi + (d < 0 ? 1 : -1)); });
+hTimer = setInterval(() => goHero(hi + 1), 6500);
+
+/* ==========================================================================
+   MARQUEE / SERVICES
+   ========================================================================== */
+function buildMarquee() {
+  const items = ['Examen de la vue','Verres progressifs','Marques sélectionnées','Livraison 58 wilayas','Garantie 2 ans','Ajustage offert'];
+  const row = items.map(i => `<span class="marquee-item">${i}</span>`).join('');
+  $('#marqueeTrack').innerHTML = row + row + row + row;
+}
+function buildServices() {
+  $('#srvList').innerHTML = t('srv').map((s, i) => `<div class="srv-item reveal" style="--d:${i * .1}s"><div class="srv-num">0${i + 1}</div><div><h4>${s[0]}</h4><p>${s[1]}</p></div></div>`).join('');
+  $('#stats').innerHTML = t('stats').map(s => `<div class="stat reveal"><b class="count" data-to="${s[1]}" data-suffix="${s[2]}">0</b><span>${s[0]}</span></div>`).join('');
+}
+
+/* ==========================================================================
+   PRODUCT CARDS & GRIDS
+   ========================================================================== */
+function cardHTML(p, i) {
+  return `<article class="card reveal" style="--d:${(i % 4) * .09}s" data-id="${p.id}">
+    <a class="card-media" href="#/product/${p.id}">
+      <img src="${IMG(p.img, 720, 720)}" alt="${p.name}" loading="lazy">
+      ${p.tag ? `<span class="badge ${p.tag}">${t('badge_' + p.tag)}</span>` : ''}
+    </a>
+    <button class="wish ${wish.has(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-label="Wishlist">${HEART}</button>
+    <button class="quick-add" data-add="${p.id}"><span>${t('add')}</span><span>+</span></button>
+    <div class="card-body">
+      <div class="card-brand">${t(p.cat === 'sun' ? 'filter_sun' : 'filter_opt')}</div>
+      <h3 class="card-name">${p.name}</h3>
+      <div class="card-foot">
+        <div class="swatches">${p.colors.map(c => `<span class="sw dot-round" style="background:${c}"></span>`).join('')}</div>
+        <div class="price">${p.old ? `<s>${fmt(p.old)}</s>` : ''}${fmt(p.price)}</div>
+      </div>
+    </div></article>`;
+}
+function renderHome() { $('#homeGrid').innerHTML = PRODUCTS.filter(p => p.feat).map(cardHTML).join(''); }
+function renderShop() {
+  const chips = [['all', 'filter_all'], ['sun', 'filter_sun'], ['opt', 'filter_opt']];
+  $('#chips').innerHTML = chips.map(c => `<button class="chip ${state.filter === c[0] ? 'active' : ''}" data-f="${c[0]}">${t(c[1])}</button>`).join('');
+  let list = PRODUCTS.filter(p => state.filter === 'all' || p.cat === state.filter);
+  if (state.sort === 'asc') list = [...list].sort((a, b) => a.price - b.price);
+  if (state.sort === 'desc') list = [...list].sort((a, b) => b.price - a.price);
+  $('#shopCount').textContent = list.length + ' ' + t('n_items');
+  $('#shopGrid').innerHTML = list.map(cardHTML).join('');
+  $('#sortSel').value = state.sort;
+  observeAll();
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { state.filter = b.dataset.f; renderShop(); } });
+$('#sortSel').addEventListener('change', e => { state.sort = e.target.value; renderShop(); });
+
+/* Card mouse-follow image parallax */
+document.addEventListener('mousemove', e => {
+  const m = e.target.closest?.('.card-media'); if (!m) return;
+  const r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  const img = m.querySelector('img'); img.style.transform = `scale(1.1) translate(${-x * 14}px, ${-y * 14}px)`;
+});
+document.addEventListener('mouseout', e => { const m = e.target.closest?.('.card-media'); if (m && !m.contains(e.relatedTarget)) m.querySelector('img').style.transform = ''; });
+
+/* ==========================================================================
+   PRODUCT PAGE
+   ========================================================================== */
+let pv = { id: 1, color: 0, size: 'M', qty: 1 };
+function renderProduct(id) {
+  const p = getP(id); if (!p) return;
+  if (pv.id !== id) pv = { id, color: 0, size: 'M', qty: 1 };
+  const rel = PRODUCTS.filter(x => x.id !== id).slice(0, 4);
+  $('#productWrap').innerHTML = `
+    <div class="crumbs"><a href="#/shop">${t('back')}</a> &nbsp;/&nbsp; ${p.name}</div>
+    <div class="pv">
+      <div class="pv-media img-reveal in" id="pvMedia"><img id="pvImg" src="${IMG(p.img, 1100, 1100)}" alt="${p.name}"></div>
+      <div>
+        <div class="card-brand">${t(p.cat === 'sun' ? 'filter_sun' : 'filter_opt')}</div>
+        <h1>${p.name}</h1>
+        <div class="price">${p.old ? `<s>${fmt(p.old)}</s>` : ''}${fmt(p.price)}</div>
+        <p class="pv-desc">${p.fr}</p>
+        <div class="opt-lbl">${t('colour')}</div>
+        <div class="opt-row" id="pvColors">${p.colors.map((c, i) => `<button class="sw-btn dot-round ${i === pv.color ? 'active' : ''}" data-c="${i}" style="background:${c}" aria-label="color"></button>`).join('')}</div>
+        <div class="opt-lbl">${t('size')}</div>
+        <div class="opt-row" id="pvSizes">${['S', 'M', 'L'].map(s => `<button class="size-btn ${s === pv.size ? 'active' : ''}" data-s="${s}">${s}</button>`).join('')}</div>
+        <div class="buy-row">
+          <div class="qty"><button data-pq="-1">−</button><span id="pvQty">${pv.qty}</span><button data-pq="1">+</button></div>
+          <div class="buy-actions">
+            <button class="btn" id="pvAdd"><span>${t('add')}</span>${ARROW}</button>
+            <button class="btn btn-line" id="pvBuyNow"><span>${t('buy_now')}</span>${ARROW}</button>
+          </div>
+        </div>
+        <p class="cod-note"><b>COD</b><span>${t('cod_payment')}</span></p>
+        <div class="perks">${t('perks').map(x => `<div class="perk"><i></i>${x}</div>`).join('')}</div>
+      </div>
+    </div>
+    <div style="margin-top:96px"><div class="sec-head"><div><div class="eyebrow">${t('best_k')}</div><h2 class="sec-title">${t('related')}</h2></div></div><div class="grid">${rel.map(cardHTML).join('')}</div></div>`;
+  const media = $('#pvMedia'), img = $('#pvImg');
+  media.addEventListener('mousemove', e => { const r = media.getBoundingClientRect(); img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; img.style.transform = 'scale(1.9)'; });
+  media.addEventListener('mouseleave', () => img.style.transform = '');
+  observeAll();
+}
+$('#productWrap').addEventListener('click', e => {
+  const c = e.target.closest('[data-c]'), s = e.target.closest('[data-s]'), q = e.target.closest('[data-pq]'), a = e.target.closest('#pvAdd'), b = e.target.closest('#pvBuyNow');
+  if (c) { pv.color = +c.dataset.c; $$('#pvColors .sw-btn').forEach((b, i) => b.classList.toggle('active', i === pv.color)); }
+  if (s) { pv.size = s.dataset.s; $$('#pvSizes .size-btn').forEach(b => b.classList.toggle('active', b.dataset.s === pv.size)); }
+  if (q) { pv.qty = Math.max(1, Math.min(9, pv.qty + +q.dataset.pq)); $('#pvQty').textContent = pv.qty; }
+  if (a) addToCart(pv.id, { color: pv.color, size: pv.size, qty: pv.qty, from: $('#pvImg') });
+  if (b) buyNow(pv.id, { color: pv.color, size: pv.size, qty: pv.qty });
+});
+
+/* ==========================================================================
+   CART
+   ========================================================================== */
+const lineKey = l => `${l.id}|${l.color}|${l.size}`;
+function addToCart(id, o = {}) {
+  const line = { id: +id, color: o.color ?? 0, size: o.size ?? 'M', qty: o.qty ?? 1 };
+  const ex = cart.find(l => lineKey(l) === lineKey(line));
+  if (ex) ex.qty = Math.min(9, ex.qty + line.qty); else cart.push(line);
+  save(); renderCart();
+  if (o.from) fly(o.from);
+  setTimeout(() => { const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }, o.from ? 650 : 0);
+  toast(t('added') + ' — ' + getP(id).name);
+}
+function buyNow(id, o = {}) {
+  checkoutItems = [{ id: +id, color: o.color ?? 0, size: o.size ?? 'M', qty: o.qty ?? 1 }];
+  openCheckout();
+}
+function fly(src) {
+  const r = src.getBoundingClientRect(), b = $('#bagBtn').getBoundingClientRect();
+  const c = document.createElement('img'); c.src = src.currentSrc || src.src; c.className = 'fly';
+  const size = Math.min(r.width, r.height, 160);
+  Object.assign(c.style, { left: r.left + r.width / 2 - size / 2 + 'px', top: r.top + r.height / 2 - size / 2 + 'px', width: size + 'px', height: size + 'px' });
+  document.body.appendChild(c);
+  const dx = b.left + b.width / 2 - (r.left + r.width / 2), dy = b.top + b.height / 2 - (r.top + r.height / 2);
+  const an = c.animate([
+    { transform: 'translate(0,0) scale(1) rotate(0)', opacity: 1 },
+    { transform: `translate(${dx * .35}px, ${dy * .35 - 60}px) scale(.7) rotate(-8deg)`, opacity: 1, offset: .45 },
+    { transform: `translate(${dx}px, ${dy}px) scale(.08) rotate(12deg)`, opacity: .4 }
+  ], { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)' });
+  an.onfinish = () => c.remove();
+}
+function totals(mode = 'home', items = cart) {
+  const sub = items.reduce((s, l) => s + getP(l.id).price * l.qty, 0);
+  const fee = mode === 'home' && sub > 0 && sub < FREE_FROM ? FEE : 0;
+  return { sub, fee, total: sub + fee, n: items.reduce((s, l) => s + l.qty, 0) };
+}
+function renderCart() {
+  const { sub, n } = totals();
+  $('#bagCount').textContent = n;
+  const bar = $('#freeBar');
+  bar.style.display = n ? 'block' : 'none';
+  bar.innerHTML = `<div>${sub >= FREE_FROM ? t('free_ok') : t('free_to').replace('{n}', '<b>' + fmt(FREE_FROM - sub) + '</b>')}</div><div class="free-track"><span style="width:${Math.min(100, sub / FREE_FROM * 100)}%"></span></div>`;
+  $('#drawerBody').innerHTML = n ? cart.map(l => {
+    const p = getP(l.id);
+    return `<div class="ci" data-k="${lineKey(l)}"><img src="${IMG(p.img, 200, 200)}" alt=""><div><h4>${p.name}</h4><small><span class="sw dot-round" style="background:${p.colors[l.color]}"></span> ${l.size}</small>
+      <div class="qty"><button data-q="-1" data-k="${lineKey(l)}">−</button><span>${l.qty}</span><button data-q="1" data-k="${lineKey(l)}">+</button></div></div>
+      <div style="text-align:end;display:flex;flex-direction:column;gap:18px;align-items:flex-end"><b style="font-variant-numeric:tabular-nums">${fmt(p.price * l.qty)}</b><button class="rm" data-rm="${lineKey(l)}">${t('remove')}</button></div></div>`;
+  }).join('') : `<div class="empty"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12H6.2L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>${t('empty')}</div>`;
+  $('#drawerFoot').innerHTML = n ? `<div class="row-sum"><span>${t('subtotal')}</span><span>${fmt(sub)}</span></div><div class="row-sum"><span>${t('delivery')}</span><span>${sub >= FREE_FROM ? t('free') : fmt(FEE)}</span></div><div class="row-sum total"><span>${t('total')}</span><span>${fmt(sub + (sub >= FREE_FROM ? 0 : FEE))}</span></div><button class="btn" id="goCheckout" style="width:100%"><span>${t('checkout')}</span>${ARROW}</button>` : '';
+  save();
+}
+$('#drawer').addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+  if (q) { const l = cart.find(x => lineKey(x) === q.dataset.k); l.qty += +q.dataset.q; if (l.qty < 1) l.qty = 1; if (l.qty > 9) l.qty = 9; renderCart(); }
+  if (rm) { const row = $(`.ci[data-k="${rm.dataset.rm}"]`); row.classList.add('out'); setTimeout(() => { cart = cart.filter(x => lineKey(x) !== rm.dataset.rm); renderCart(); }, 330); }
+  if (e.target.closest('#goCheckout')) openCheckout();
+});
+
+/* Drawer / overlay */
+function lock(v) { document.body.style.overflow = v ? 'hidden' : ''; }
+function openCart() { $('#drawer').classList.add('open'); $('#overlay').classList.add('open'); lock(1); }
+function closeAll() { ['drawer', 'checkout'].forEach(id => $('#' + id).classList.remove('open')); $('#overlay').classList.remove('open'); checkoutItems = null; lock(0); }
+$('#bagBtn').onclick = openCart; $('#drawerClose').onclick = closeAll; $('#overlay').onclick = closeAll; $('#coClose').onclick = closeAll;
+
+/* ==========================================================================
+   CHECKOUT & CONFIRMATION EVENT
+   ========================================================================== */
+function fillWilayas() {
+  const sel = $('#wilaya'), cur = sel.value;
+  sel.innerHTML = `<option value="">${t('co_pick')}</option>` + WILAYAS.map(w => `<option>${w}</option>`).join(''); sel.value = cur;
+}
+function updateHomeFee(items = cart) { $('#homeFee').textContent = totals('home', items).sub >= FREE_FROM ? t('free') : fmt(FEE); }
+function openCheckout() {
+  if (!checkoutItems?.length && !cart.length) return;
+  const items = checkoutItems ?? cart;
+  $('#drawer').classList.remove('open'); $('#checkout').classList.add('open'); $('#overlay').classList.add('open'); lock(1);
+  updateHomeFee(items); updatePaymentMethod(); renderCheckoutSummary(items);
+}
+function mode() { return $('input[name=deliv]:checked').value; }
+function updatePaymentMethod() { $('#paymentMethod').textContent = t(mode() === 'home' ? 'co_payment_home' : 'co_payment_shop'); }
+function renderCheckoutSummary(items = checkoutItems ?? cart) {
+  $('#coItems').innerHTML = items.map(l => { const p = getP(l.id); return `<div class="sum-item"><img src="${IMG(p.img, 120, 120)}" alt=""><div><b style="font-weight:600">${p.name}</b><br><span style="color:var(--muted)">× ${l.qty} · ${l.size}</span></div><b>${fmt(p.price * l.qty)}</b></div>`; }).join('');
+  const x = totals(mode(), items);
+  $('#coTotals').innerHTML = `<div class="row-sum"><span>${t('subtotal')}</span><span>${fmt(x.sub)}</span></div><div class="row-sum"><span>${t('delivery')}</span><span>${x.fee ? fmt(x.fee) : t('free')}</span></div><div class="row-sum total" style="margin-bottom:0"><span>${t('total')}</span><span>${fmt(x.total)}</span></div>`;
+}
+$$('input[name=deliv]').forEach(r => r.addEventListener('change', () => { $('#addrField').style.display = mode() === 'home' ? '' : 'none'; updatePaymentMethod(); renderCheckoutSummary(); }));
+
+function validPhone(v) { return /^(0|\+213|00213)[5-7]\d{8}$/.test(v.replace(/[\s.\-]/g, '')); }
+function setBad(input, bad) { input.closest('.field').classList.toggle('bad', bad); void input.offsetWidth; return bad; }
+$('#coForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target; let bad = false;
+  const fn = f.elements['name'], fp = f.elements['phone'], fw = f.elements['wilaya'], fa = f.elements['addr'];
+  bad |= setBad(fn, fn.value.trim().length < 3);
+  bad |= setBad(fp, !validPhone(fp.value));
+  bad |= setBad(fw, !fw.value);
+  if (mode() === 'home') bad |= setBad(fa, fa.value.trim().length < 4); else fa.closest('.field').classList.remove('bad');
+  if (bad) return;
+  const btn = $('#coSubmit'); btn.classList.add('loading'); btn.disabled = true; $('#coSubmitTxt').textContent = t('co_proc');
+  setTimeout(() => {
+    const items = checkoutItems ?? cart;
+    const x = totals(mode(), items);
+    const order = { no: 'GE-' + String(Date.now()).slice(-6), name: fn.value.trim().split(' ')[0], items: [...items], n: x.n, total: x.total, where: mode() === 'home' ? fw.value : t('ok_shop'), payment: t(mode() === 'home' ? 'co_payment_home' : 'co_payment_shop') };
+    if (!checkoutItems) { cart = []; save(); renderCart(); }
+    closeAll();
+    btn.classList.remove('loading'); btn.disabled = false; $('#coSubmitTxt').textContent = t('co_confirm'); f.reset();
+    showSuccess(order);
+  }, 1700);
+});
+
+function showSuccess(o) {
+  const s = $('#success');
+  s.innerHTML = `
+    <div class="burst-wrap">${Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2, d = 150 + Math.random() * 120; return `<span class="burst" style="--bx:${Math.cos(a) * d}px;--by:${Math.sin(a) * d}px;background:${i % 3 ? '#fff' : '#C9A24B'}"></span>`; }).join('')}</div>
+    <div class="success-box">
+      <div class="ok-mark"><svg viewBox="0 0 120 120"><rect class="ok-frame" x="4" y="4" width="112" height="112"/><rect class="ok-fill" x="14" y="14" width="92" height="92"/><path class="ok-check" d="M36 62l16 16 32-34"/></svg></div>
+      <div class="ok-kicker anim" style="--i:0">${t('ok_k')}</div>
+      <h2 class="ok-title anim" style="--i:1">${t('ok_t').replace('{n}', o.name)}</h2>
+      <p class="ok-sub anim" style="--i:2">${t('ok_p')}</p>
+      <div class="ticket anim" style="--i:3">
+        <div class="ticket-thumbs">${o.items.slice(0, 5).map((l, k) => `<img style="--k:${k}" src="${IMG(getP(l.id).img, 120, 120)}" alt="">`).join('')}</div>
+        <div class="ticket-row"><span>${t('ok_no')}</span><b>${o.no}</b></div>
+        <div class="ticket-row"><span>${t('ok_items')}</span><b>${o.n}</b></div>
+        <div class="ticket-row"><span>${t('ok_where')}</span><b>${o.where}</b></div>
+        <div class="ticket-row"><span>${t('ok_payment')}</span><b>${o.payment}</b></div>
+        <div class="ticket-row" style="font-size:15px;border-top:1px dashed rgba(255,255,255,.25);margin-top:8px;padding-top:12px"><span>${t('ok_total')}</span><b>${fmt(o.total)}</b></div>
+      </div>
+      <div class="steps anim" style="--i:4"><div class="step done"><i></i>${t('st1')}</div><div class="step now"><i></i>${t('st2')}</div><div class="step"><i></i>${t('st3')}</div></div>
+      <button class="btn btn-white anim" style="--i:5" id="okClose"><span>${t('ok_cont')}</span>${ARROW}</button>
+    </div>`;
+  const colors = ['#ffffff', '#C9A24B', '#5be3b8', '#145446', '#d9f0e8'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('i'); c.className = 'confetti';
+    const dur = 2.6 + Math.random() * 3;
+    c.style.cssText = `left:${Math.random() * 100}%;background:${colors[i % colors.length]};--x:${(Math.random() - .5) * 240}px;--r:${(Math.random() - .5) * 1440}deg;animation-duration:${dur}s;animation-delay:${1.2 + Math.random() * 1.4}s;width:${5 + Math.random() * 7}px;height:${8 + Math.random() * 12}px`;
+    s.appendChild(c);
+  }
+  s.classList.add('open'); lock(1);
+  $('#okClose').onclick = () => { s.classList.remove('open'); lock(0); location.hash = '#/shop'; };
+}
+
+/* ==========================================================================
+   MOBILE MENU, TOAST
+   ========================================================================== */
+$('#menuBtn').onclick = () => $('#navLinks').classList.toggle('open');
+$('#navLinks').addEventListener('click', () => $('#navLinks').classList.remove('open'));
+let toastT;
+function toast(msg) { const el = $('#toast'); el.innerHTML = `<span style="color:var(--gold)">◆</span> ${msg}`; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); if ($('#success').classList.contains('open')) $('#okClose')?.click(); } });
+
+/* Global delegated actions (cards) */
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]'), w = e.target.closest('[data-wish]');
+  if (add) { e.preventDefault(); const card = add.closest('.card'); addToCart(add.dataset.add, { from: card.querySelector('img') }); }
+  if (w) {
+    e.preventDefault(); const id = +w.dataset.wish;
+    wish.has(id) ? wish.delete(id) : wish.add(id); save();
+    $$(`[data-wish="${id}"]`).forEach(b => { b.classList.toggle('on', wish.has(id)); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
+    toast(t(wish.has(id) ? 'wish_on' : 'wish_off'));
+  }
+});
+
+/* Contact form */
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target; let bad = false;
+  bad |= setBad(f.n, f.n.value.trim().length < 3); bad |= setBad(f.p, !validPhone(f.p.value));
+  if (bad) return; f.reset(); toast(t('ct_sent'));
+});
+
+/* ==========================================================================
+   SCROLL MOTION: REVEAL, COUNTERS, PARALLAX, PROGRESS
+   ========================================================================== */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const el = en.target; io.unobserve(el);
+  if (el.classList.contains('count')) countUp(el); else el.classList.add('in');
+}), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+function observeAll() { $$('.reveal:not(.in),.img-reveal:not(.in),.count:not(.done)').forEach(el => io.observe(el)); }
+function countUp(el) {
+  el.classList.add('done'); const to = +el.dataset.to, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1800;
+  (function step(now) { const p = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(to * e).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+let ticking = false;
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#scrollProgress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  const hero = $('#hero');
+  $('.navbar').classList.toggle('on-hero', Boolean(hero && $('#view-home').classList.contains('active') && scrollY < hero.offsetHeight - 80));
+  $$('[data-parallax]').forEach(img => {
+    const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const off = (r.top + r.height / 2 - innerHeight / 2) * +img.dataset.parallax;
+    img.style.transform = `translateY(${-off - 20}px)`;
+  });
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+/* ==========================================================================
+   ROUTER
+   ========================================================================== */
+function showView(name) {
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  $$('.nav-link[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === name));
+  onScroll();
+}
+function route() {
+  const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  closeAll(); $('#navLinks').classList.remove('open');
+  if (a === 'shop') { state.filter = ['sun', 'opt'].includes(b) ? b : 'all'; showView('shop'); renderShop(); scrollTo(0, 0); }
+  else if (a === 'product' && getP(b)) { showView('product'); renderProduct(+b); scrollTo(0, 0); }
+  else if (['services', 'lookbook', 'contact'].includes(a)) { showView(a); scrollTo(0, 0); }
+  else {
+    showView('home');
+    if (a === 'best') setTimeout(() => document.getElementById(a).scrollIntoView({ behavior: 'smooth' }), 80);
+    else scrollTo(0, 0);
+  }
+  observeAll(); onScroll();
+}
+addEventListener('hashchange', route);
+
+/* INIT */
+applyLang(); route();
+</script>
+</body>
+</html>
