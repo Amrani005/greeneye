@@ -85,6 +85,14 @@
     .admin-side-header > img { width: 64px; height: 64px; object-fit: contain; }
     .admin-side-logout { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border); }
     .admin-side-logout button { width: 100%; color: #202522; text-align: start; }
+    .admin-product-form-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 24px; }
+    .admin-product-fields-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @media (min-width: 640px) {
+      .admin-product-fields-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .admin-product-form-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+    }
 
     /* ==========================================================================
        3. VIEW SWITCHING
