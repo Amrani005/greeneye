@@ -25,7 +25,7 @@ export const slides: HeroSlide[] = [
     secondaryCta: "Nos services optiques",
   },
   {
-    image: 11516772,
+    image: 36619825,
     imagePosition: "center 52%",
     eyebrow: "GREEN EYE — MAISON D'OPTIQUE",
     title: "Solaires d’exception,",
