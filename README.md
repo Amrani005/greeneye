@@ -14,7 +14,7 @@ npm run dev
 - `/` — Home and its hero, featured-product, and category sections
 - `/shop`, `/shop/sun`, `/shop/opt` — Product catalog and category filters
 - `/product/[id]` — Product details
-- `/services`, `/lookbook`, `/contact` — Standalone content pages
+- `/services`, `/contact` — Standalone content pages
 - `GET /api/products?category=&offset=0` — Returns up to eight products per request
 - `POST /api/orders` — Revalidates product prices, saves the order to Neon, and returns an order reference
 

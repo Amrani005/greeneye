@@ -6,8 +6,8 @@ export default function ContactPage() {
     <main className="view active">
       <PageHeading kicker="GREEN EYE">Nous <b>rendre visite</b></PageHeading>
       <section className="section">
-        <div className="container grid gap-8 md:grid-cols-2">
-          <div className="border border-stone-200 bg-white p-8">
+        <div className="container contact-page-cards">
+          <div className="contact-page-card border border-stone-200 bg-white p-5 sm:p-8">
             <p className="eyebrow">Notre boutique</p>
             <h2 className="mt-3 text-2xl font-semibold">GREEN EYE</h2>
             <p className="mt-3 text-sm leading-7 text-stone-600">
@@ -22,7 +22,7 @@ export default function ContactPage() {
               <span>Voir les opticiens à proximité</span>
             </a>
           </div>
-          <div className="border border-stone-200 bg-white p-8">
+          <div className="contact-page-card border border-stone-200 bg-white p-5 sm:p-8">
             <p className="eyebrow">Besoin d’aide ?</p>
             <h2 className="mt-3 text-2xl font-semibold">Découvrez nos services</h2>
             <p className="mt-3 text-sm leading-7 text-stone-600">

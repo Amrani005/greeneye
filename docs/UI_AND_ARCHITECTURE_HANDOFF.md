@@ -51,7 +51,6 @@ GREEN EYE is an Algerian optical/glasses storefront with an owner-only admin pan
 | `/product/[id]` | Product image/gallery, category, price, description, configured colors/sizes, quantity, add-to-cart/checkout actions, optional product details; related products stream behind a Suspense boundary. | `app/product/[id]/page.tsx`, `components/product-details.tsx`, `components/related-products.tsx` |
 | `/services` | Heading plus the same services section used on home: service list, image composition, contact callout, and statistics. | `app/services/page.tsx`, `components/service-sections.tsx` |
 | `/contact` | Store information/map search link and a cross-link to services. | `app/contact/page.tsx` |
-| `/lookbook` | Editorial dark/emerald image gallery with reveal/parallax effects. | `app/lookbook/page.tsx`, `components/lookbook-section.tsx` |
 | `/login` | Owner login form; the storefront header/footer and owner floating shortcuts are hidden on login. | `app/login/page.tsx`, `components/Login.tsx`, `actions/auth.ts` |
 
 ### Homepage section behavior

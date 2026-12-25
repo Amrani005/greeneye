@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Eye, Glasses, House, MapPin, Menu, ShoppingBag, Sun, Tag, X } from "lucide-react";
+import { Eye, Glasses, House, MapPin, Menu, ShoppingBag, Sun, Tag, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/store-provider";
 import { localImagePath } from "@/lib/storefront-content";
@@ -12,7 +12,6 @@ const links = [
   { href: "/", label: "Accueil", Icon: House },
   { href: "/shop", label: "Boutique", Icon: ShoppingBag },
   { href: "/services", label: "Services", Icon: Eye },
-  { href: "/lookbook", label: "Lookbook", Icon: BookOpen },
   { href: "/contact", label: "Contact", Icon: MapPin },
 ];
 

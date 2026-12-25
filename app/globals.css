@@ -258,19 +258,7 @@
     .tile-arrow svg { width: 16px; height: 16px; }
 
     /* ==========================================================================
-       10. LOOKBOOK (PARALLAX)
-       ========================================================================== */
-    .lookbook { background: var(--emerald-dark); color: #fff; overflow: hidden; }
-    .look-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: start; margin-top: 56px; }
-    .look-item { overflow: hidden; aspect-ratio: 3 / 4; position: relative; }
-    .look-item:nth-child(even) { margin-top: 56px; }
-    .look-item img { width: 100%; height: 118%; object-fit: cover; will-change: transform; filter: saturate(.85); }
-    .look-p { max-width: 460px; color: rgba(255,255,255,.7); font-size: 14px; line-height: 1.7; }
-    .lookbook .eyebrow { color: #9fd6c6; }
-    .lookbook .eyebrow::before { background: #9fd6c6; }
-
-    /* ==========================================================================
-       11. SERVICES
+       10. SERVICES
        ========================================================================== */
     .srv-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; min-width: 0; }
     .srv-content, .srv-media { min-width: 0; }
@@ -307,8 +295,15 @@
     .brand-story-pillars span { min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--emerald); font-size: 10px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
 
     /* ==========================================================================
-       12. CONTACT & FOOTER
+       11. CONTACT & FOOTER
        ========================================================================== */
+    .contact-page-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .contact-page-card { min-width: 0; }
+    .contact-page-card p { overflow-wrap: anywhere; }
+    .contact-page-card .btn { max-width: 100%; min-height: 46px; height: auto; padding: 10px 16px; line-height: 1.5; text-align: center; white-space: normal; }
+    @media (min-width: 768px) {
+      .contact-page-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    }
     .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); }
     .contact-info, .contact-form { background: #fff; padding: 48px; }
     .info-row { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
@@ -499,7 +494,6 @@
     @media (max-width: 1020px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles .tile:first-child { grid-column: 1 / -1; } .tile { height: 420px; }
-      .look-grid { grid-template-columns: repeat(2, 1fr); } .look-item:nth-child(even) { margin-top: 0; }
       .srv-wrap, .contact-wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       .srv-media { grid-row: 1; max-width: 760px; margin-inline: auto; }
       .srv-content { grid-row: 2; }
@@ -610,7 +604,6 @@
     .form-success { color: var(--emerald); }
     .modal-form > .btn { width: 100%; margin-top: 22px; }
     .hero-title em { font-style: normal; font-weight: 700; color: #fff; }
-    .look-heading { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; align-items: flex-end; }
     .hero-progress span.run { animation: progress 6.5s linear forwards; }
     .navbar { transition: background .3s, color .3s, border-color .3s; }
     .overlay { padding: 0; }
