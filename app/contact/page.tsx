@@ -11,7 +11,7 @@ export default function ContactPage() {
             <p className="eyebrow">Notre boutique</p>
             <h2 className="mt-3 text-2xl font-semibold">GREEN EYE</h2>
             <p className="mt-3 text-sm leading-7 text-stone-600">
-              Opticien lunetier à Bordj Bou Arreridj, Algérie.
+              Opticien lunetier à Bordj Bou Arreridj, Algérie. Venez essayer nos montures ou prendre rendez-vous pour une consultation visuelle en boutique.
             </p>
             <a
               className="btn mt-6"

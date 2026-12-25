@@ -38,7 +38,7 @@ export default function SideBarNav() {
     <header dir="ltr" className={`admin-topbar ${menuOpen ? "menu-open" : ""}`}>
       <div className="admin-topbar-inner flex justify-between">
         <Link href="/admin-panel" className="admin-brand" aria-label="Administration GREEN EYE">
-          <Image src="/assets/seed-images/logo.png" alt="GREEN EYE" width={44} height={44} />
+          <Image src="/assets/seed-images/logo.png" alt="GREEN EYE" width={60} height={60} />
           <span>Administration</span>
         </Link>
          <button className="admin-menu-trigger" onClick={() => setMenuOpen(true)} aria-label="Ouvrir le menu d’administration" aria-expanded={menuOpen} aria-controls="admin-side-nav">
@@ -48,7 +48,7 @@ export default function SideBarNav() {
       <button className={`admin-nav-backdrop ${menuOpen ? "open" : ""}`} aria-label="Fermer le menu" aria-hidden={!menuOpen} tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)} />
       <aside id="admin-side-nav" className={`admin-side-drawer ${menuOpen ? "open" : ""}`} aria-label="Navigation d’administration" aria-hidden={!menuOpen}>
         <div className="admin-side-header">
-          <Image src="/assets/seed-images/logo.png" alt="GREEN EYE" width={48} height={48} />
+          <Image src="/assets/seed-images/logo.png" alt="GREEN EYE" width={64} height={64} />
           <div><span>Administration</span></div>
           <button ref={closeMenuRef} className="side-close-btn" onClick={() => setMenuOpen(false)} aria-label="Fermer le menu"><X aria-hidden="true" /></button>
         </div>

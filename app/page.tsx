@@ -1,4 +1,4 @@
-import { Categories, FeaturedProducts, Marquee } from "@/components/home-sections";
+import { BrandStory, Categories, FeaturedProducts, Marquee } from "@/components/home-sections";
 import { HeroSection } from "@/components/hero-section";
 import { ServicesSection } from "@/components/service-sections";
 import { getStorefrontProducts } from "@/lib/storefront-products";
@@ -11,6 +11,7 @@ export default async function HomePage() {
     <main className="view active">
       <HeroSection />
       <Marquee />
+      <BrandStory />
       <FeaturedProducts result={featured} />
       <Categories />
       <ServicesSection />

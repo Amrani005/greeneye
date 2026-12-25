@@ -8,13 +8,14 @@ export function SiteFooter() {
       <div className="foot-inner">
         <div>
           <Link className="brand-wordmark" href="/" aria-label="GREEN EYE">
-            <Image className="brand-logo" src="/assets/seed-images/logo-light.png" alt="GREEN EYE" width={64} height={64} sizes="64px" loading="lazy" decoding="async" />
+            <Image className="brand-logo" src="/assets/seed-images/logo-light.png" alt="GREEN EYE" width={88} height={88} sizes="88px" loading="lazy" decoding="async" />
           </Link>
-          <p>Opticien lunetier à Bordj Bou Arreridj. Montures sélectionnées, verres de précision, service sur mesure.</p>
+          <p>Maison d&apos;optique — Montures optiques &amp; solaires, examen de la vue, verres correcteurs de précision et conseil sur mesure.</p>
         </div>
         <nav className="foot-links" aria-label="Navigation de pied de page">
           <Link href="/shop">Boutique</Link><Link href="/services">Services</Link><Link href="/lookbook">Lookbook</Link><Link href="/contact">Contact</Link>
           <a className="" href="https://www.instagram.com/greeneye_optical/" target="_blank" rel="noopener noreferrer">
+            <Instagram aria-hidden="true" size={16} />
             Instagram
           </a>
         </nav>
